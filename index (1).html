@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Dad</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================= -->
+  <!-- BACKGROUND LAYERS: particles, stars, balloons  -->
+  <!-- These are generated / animated via script.js   -->
+  <!-- ============================================= -->
+  <div class="bg-gradient"></div>
+  <canvas id="particle-canvas"></canvas>
+  <div id="balloon-layer" class="layer"></div>
+  <div id="confetti-layer" class="layer"></div>
+  <div id="emoji-layer" class="layer"></div>
+  <div id="heart-layer" class="layer"></div>
+  <div id="cursor-glow"></div>
+
+  <!-- ============================================= -->
+  <!-- SCREEN 1 : INTRO / WELCOME                     -->
+  <!-- ============================================= -->
+  <section id="intro-screen" class="screen">
+    <div class="intro-content">
+      <p class="eyebrow">A LITTLE SOMETHING FOR</p>
+      <h1 class="intro-title">
+        <span class="title-line">Happy Birthday</span>
+        <span class="title-line title-accent">Dad <span class="heart-pulse">❤️</span></span>
+      </h1>
+      <p class="intro-message">I have a little surprise waiting for you&hellip;</p>
+
+      <button id="open-surprise-btn" class="glow-button">
+        <span class="btn-shine"></span>
+        <span class="btn-label">🎁 Open Your Surprise</span>
+      </button>
+    </div>
+
+    <!-- decorative floating candle icon -->
+    <div class="candle-decor" aria-hidden="true">🕯️</div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- SPARKLE BURST OVERLAY (plays on button click)  -->
+  <!-- ============================================= -->
+  <div id="sparkle-burst" aria-hidden="true"></div>
+
+  <!-- ============================================= -->
+  <!-- SCREEN 2 : THE CARD + GALLERY (main content)   -->
+  <!-- ============================================= -->
+  <main id="card-screen" class="screen hidden">
+
+    <div class="card-wrapper">
+      <article class="birthday-card">
+        <div class="card-glow-border"></div>
+
+        <p class="card-eyebrow">✨ For the man who taught me everything ✨</p>
+
+        <h2 class="card-title">Happy Birthday, Dad <span>❤️</span></h2>
+
+        <!--
+          ==========================================================
+          REPLACE THE TEXT BELOW WITH YOUR OWN PERSONAL MESSAGE.
+          Each <p> is one paragraph of the letter — add, remove,
+          or rewrite as many as you like. Keep the emotional tone!
+          ==========================================================
+        -->
+        <div class="card-message">
+          <p>Thank you for everything you do — for every quiet sacrifice I only understood years later, and every lesson you taught me just by being who you are.</p>
+          <p>Thank you for always supporting me, for providing me everything I need, and for being the steady hand I could always reach for.</p>
+          <p>I hope this year brings you happiness, health, and success — every single thing you deserve and more.</p>
+          <p>May all your dreams come true, Dad. You've spent a lifetime making sure ours did.</p>
+          <p>I love you so much. Thank you for being my father, and my role model. Happy 40th Birthday!!</p>
+          <p class="signoff">Happy Birthday ❤️</p>
+        </div>
+        <!-- END OF EDITABLE MESSAGE -->
+
+      </article>
+    </div>
+
+    <!-- ============================================= -->
+    <!-- PHOTO GALLERY                                  -->
+    <!-- ============================================= -->
+    <section class="gallery-section">
+      <p class="gallery-eyebrow">MOMENTS WE'VE SHARED</p>
+      <h3 class="gallery-title">A Few Favorite Memories</h3>
+
+      <div class="gallery-grid">
+        <!-- Replace each src below with your own photo inside the images/ folder -->
+        <figure class="gallery-item"><img src="C:\Users\Pro\Downloads\photo_2026-06-30_21-36-25 (2).jpg" alt="Memory 1" loading="lazy"></figure>
+        <figure class="gallery-item"><img src="C:\Users\Pro\Downloads\photo_2026-08-06_16-25-23.jpg" alt="Memory 2" loading="lazy"></figure>
+        <figure class="gallery-item"><img src="C:\Users\Pro\Downloads\photo_2026-08-06_16-25-18.jpg" alt="Memory 3" loading="lazy"></figure>
+        <figure class="gallery-item"><img src="C:\Users\Pro\Downloads\photo_2026-08-06_16-25-05.jpg" alt="Memory 4" loading="lazy"></figure>
+        <figure class="gallery-item"><img src="C:\Users\Pro\Downloads\photo_2026-06-30_21-36-25.jpg" alt="Memory 5" loading="lazy"></figure>
+        <figure class="gallery-item"><img src="C:\Users\Pro\Downloads\photo_2026-06-30_21-36-22.jpg" alt="Memory 6" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- FOOTER / ENDING                                -->
+    <!-- ============================================= -->
+    <footer class="site-footer">
+      <p>Made with <span class="heart-pulse">❤️</span> by your daughter Salma</p>
+    </footer>
+
+  </main>
+
+  <!-- ============================================= -->
+  <!-- FULLSCREEN PHOTO MODAL                         -->
+  <!-- ============================================= -->
+  <div id="photo-modal" class="photo-modal hidden">
+    <button id="modal-close" class="modal-close" aria-label="Close photo">&times;</button>
+    <img id="modal-image" src="" alt="Enlarged memory">
+  </div>
+
+  <!-- ============================================= -->
+  <!-- FLOATING MUSIC CONTROL                         -->
+  <!-- ============================================= -->
+  <button id="music-toggle" class="music-btn" aria-label="Toggle music">
+    <span id="music-icon">🔈</span>
+  </button>
+  <audio id="bg-music" src="C:\Users\Pro\Downloads\كل_عام_وانته_بخير_ابي_أبي_العيد_عيد_الفطر_1.mp3" loop preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

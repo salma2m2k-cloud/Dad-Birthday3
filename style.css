@@ -1,0 +1,690 @@
+/* =====================================================
+   ROOT VARIABLES — the design system for this page
+===================================================== */
+:root {
+  --navy-950: #0a0f1f;
+  --navy-900: #0f172a;
+  --navy-800: #16213e;
+  --navy-700: #1e2a4a;
+  --gold: #FFD700;
+  --gold-soft: #f4d47c;
+  --gold-dim: #b8962f;
+  --white: #ffffff;
+  --white-soft: rgba(255, 255, 255, 0.82);
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 215, 0, 0.35);
+  --shadow-deep: 0 20px 60px rgba(0, 0, 0, 0.55);
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+/* =====================================================
+   RESET & BASE
+===================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--navy-900);
+  color: var(--white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: default;
+  min-height: 100vh;
+}
+
+/* Import elegant display + body fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Poppins:wght@300;400;500;600&display=swap');
+
+::selection {
+  background: var(--gold);
+  color: var(--navy-950);
+}
+
+/* =====================================================
+   BACKGROUND GRADIENT + PARTICLE CANVAS
+===================================================== */
+.bg-gradient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 215, 0, 0.12), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 85% 90%, rgba(255, 215, 0, 0.08), transparent 60%),
+    linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 45%, var(--navy-800) 100%);
+}
+
+#particle-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Cursor glow that follows the mouse */
+#cursor-glow {
+  position: fixed;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.10) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s ease;
+  opacity: 0;
+}
+
+/* =====================================================
+   SCREENS
+===================================================== */
+.screen {
+  position: relative;
+  z-index: 5;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* fade-out state for the intro screen */
+.screen.fade-out {
+  animation: fadeOutScreen 0.9s ease forwards;
+}
+
+@keyframes fadeOutScreen {
+  to { opacity: 0; transform: scale(1.05); filter: blur(6px); }
+}
+
+/* =====================================================
+   INTRO SCREEN CONTENT
+===================================================== */
+.intro-content {
+  text-align: center;
+  max-width: 640px;
+  animation: introRise 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes introRise {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+  letter-spacing: 0.35em;
+  font-size: 0.7rem;
+  color: var(--gold-soft);
+  font-weight: 500;
+  margin-bottom: 1.25rem;
+  opacity: 0.85;
+}
+
+.intro-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+
+.title-line {
+  display: block;
+  font-size: clamp(2.4rem, 7vw, 4.5rem);
+  color: var(--white);
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+}
+
+.title-accent {
+  background: linear-gradient(120deg, var(--gold-dim), var(--gold) 40%, var(--gold-soft) 60%, var(--gold));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerGold 5s linear infinite;
+  filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.35));
+}
+
+@keyframes shimmerGold {
+  to { background-position: 200% center; }
+}
+
+.heart-pulse {
+  display: inline-block;
+  animation: heartBeat 1.8s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.25); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.18); }
+  60% { transform: scale(1); }
+}
+
+.intro-message {
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  color: var(--white-soft);
+  font-weight: 300;
+  margin-bottom: 3rem;
+  font-style: italic;
+}
+
+/* =====================================================
+   GLOW BUTTON
+===================================================== */
+.glow-button {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 215, 0, 0.6);
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.18), rgba(255, 215, 0, 0.05));
+  backdrop-filter: blur(10px);
+  color: var(--gold-soft);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  padding: 1.1rem 2.6rem;
+  border-radius: 100px;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  animation: pulseGlow 2.6s ease-in-out infinite;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, color 0.35s ease;
+}
+
+.glow-button:hover {
+  transform: scale(1.06);
+  color: var(--navy-950);
+  box-shadow: 0 0 45px rgba(255, 215, 0, 0.65);
+}
+
+.glow-button:hover .btn-label {
+  color: var(--navy-950);
+}
+
+.btn-label {
+  position: relative;
+  z-index: 2;
+  transition: color 0.35s ease;
+}
+
+.glow-button:hover .btn-shine {
+  transform: scaleX(1);
+}
+
+.btn-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-soft));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+  z-index: 1;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 18px rgba(255, 215, 0, 0.35); }
+  50% { box-shadow: 0 0 38px rgba(255, 215, 0, 0.6); }
+}
+
+/* ripple effect element created by JS */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: scale(0);
+  animation: rippleAnim 0.7s ease-out forwards;
+  pointer-events: none;
+  z-index: 3;
+}
+
+@keyframes rippleAnim {
+  to { transform: scale(3.2); opacity: 0; }
+}
+
+.candle-decor {
+  position: absolute;
+  bottom: 6%;
+  font-size: 1.8rem;
+  opacity: 0.5;
+  animation: floatY 4s ease-in-out infinite;
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+/* =====================================================
+   SPARKLE BURST (plays once on button click)
+===================================================== */
+#sparkle-burst {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.spark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 10px 2px rgba(255, 215, 0, 0.8);
+  animation: sparkFly 1s ease-out forwards;
+}
+
+@keyframes sparkFly {
+  to {
+    transform: translate(var(--dx), var(--dy)) scale(0);
+    opacity: 0;
+  }
+}
+
+/* =====================================================
+   CARD SCREEN
+===================================================== */
+#card-screen {
+  flex-direction: column;
+  padding-top: 5rem;
+  padding-bottom: 3rem;
+  min-height: auto;
+}
+
+.card-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0 1rem;
+}
+
+.birthday-card {
+  position: relative;
+  max-width: 720px;
+  width: 100%;
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  box-shadow: var(--shadow-deep), 0 0 60px rgba(255, 215, 0, 0.08);
+  opacity: 0;
+  transform: scale(0.85) translateY(30px);
+}
+
+.birthday-card.card-in {
+  animation: cardReveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cardReveal {
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.card-glow-border {
+  position: absolute;
+  inset: -1px;
+  border-radius: 28px;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--gold), transparent 30%, transparent 70%, var(--gold));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.card-eyebrow {
+  text-align: center;
+  color: var(--gold-soft);
+  letter-spacing: 0.15em;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  opacity: 0.85;
+}
+
+.card-title {
+  font-family: var(--font-display);
+  text-align: center;
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  color: var(--gold-soft);
+  margin-bottom: 2rem;
+  text-shadow: 0 0 25px rgba(255, 215, 0, 0.25);
+}
+
+.card-message p {
+  font-size: clamp(0.98rem, 2vw, 1.08rem);
+  line-height: 1.9;
+  color: var(--white-soft);
+  margin-bottom: 1.3rem;
+  font-weight: 300;
+  opacity: 0;
+  animation: lineFade 0.9s ease forwards;
+}
+
+.card-message .signoff {
+  text-align: right;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--gold-soft);
+  font-size: 1.2rem;
+  margin-top: 1.5rem;
+}
+
+/* staggered paragraph reveal, delays set inline-safe via nth-child */
+.card-message p:nth-child(1) { animation-delay: 0.3s; }
+.card-message p:nth-child(2) { animation-delay: 0.55s; }
+.card-message p:nth-child(3) { animation-delay: 0.8s; }
+.card-message p:nth-child(4) { animation-delay: 1.05s; }
+.card-message p:nth-child(5) { animation-delay: 1.3s; }
+.card-message p:nth-child(6) { animation-delay: 1.55s; }
+
+@keyframes lineFade {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =====================================================
+   GALLERY
+===================================================== */
+.gallery-section {
+  max-width: 1100px;
+  width: 100%;
+  margin: 5rem auto 0;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+.gallery-eyebrow {
+  letter-spacing: 0.3em;
+  font-size: 0.7rem;
+  color: var(--gold-soft);
+  opacity: 0.8;
+  margin-bottom: 0.75rem;
+}
+
+.gallery-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  margin-bottom: 2.5rem;
+  color: var(--white);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-deep);
+  cursor: pointer;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.5s ease;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.gallery-item.reveal {
+  animation: lineFade 0.8s ease forwards;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease, filter 0.6s ease;
+  background: linear-gradient(135deg, var(--navy-700), var(--navy-800));
+}
+
+.gallery-item:hover {
+  transform: translateY(-8px) rotate(-1deg) scale(1.03);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), 0 0 35px rgba(255, 215, 0, 0.25);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.12);
+}
+
+.gallery-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(15, 23, 42, 0.7));
+  pointer-events: none;
+}
+
+/* =====================================================
+   PHOTO MODAL
+===================================================== */
+.photo-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(10, 15, 31, 0.92);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  animation: modalFade 0.4s ease forwards;
+}
+
+@keyframes modalFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.photo-modal img {
+  max-width: 90vw;
+  max-height: 85vh;
+  border-radius: 16px;
+  box-shadow: 0 0 60px rgba(255, 215, 0, 0.25), var(--shadow-deep);
+  border: 1px solid var(--glass-border);
+  animation: modalScaleIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalScaleIn {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-close {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--gold-soft);
+  font-size: 1.8rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.modal-close:hover {
+  transform: rotate(90deg);
+  background: rgba(255, 215, 0, 0.15);
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+.site-footer {
+  text-align: center;
+  margin-top: 5rem;
+  padding-bottom: 2rem;
+  color: var(--white-soft);
+  font-size: 0.9rem;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  opacity: 0;
+  animation: lineFade 1s ease forwards;
+  animation-delay: 0.3s;
+}
+
+/* =====================================================
+   MUSIC BUTTON
+===================================================== */
+.music-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 50;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  color: var(--gold-soft);
+  font-size: 1.4rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-deep);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.music-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+}
+
+.music-btn.playing {
+  animation: musicPulse 2s ease-in-out infinite;
+}
+
+@keyframes musicPulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+  50% { box-shadow: 0 0 25px rgba(255, 215, 0, 0.55); }
+}
+
+/* =====================================================
+   FLOATING DECOR: balloons / confetti / emoji / hearts
+   (elements are created dynamically by script.js and
+   just need their base animation classes here)
+===================================================== */
+.balloon {
+  position: absolute;
+  bottom: -120px;
+  font-size: 2.6rem;
+  filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.25));
+  animation-name: balloonRise, balloonSway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+}
+
+@keyframes balloonRise {
+  from { transform: translateY(0); }
+  to { transform: translateY(-120vh); }
+}
+
+@keyframes balloonSway {
+  0%, 100% { margin-left: 0; }
+  50% { margin-left: 40px; }
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  width: 8px;
+  height: 14px;
+  opacity: 0.9;
+  animation-name: confettiFall, confettiSpin;
+  animation-timing-function: linear, linear;
+  animation-iteration-count: infinite, infinite;
+}
+
+@keyframes confettiFall {
+  from { transform: translateY(0); }
+  to { transform: translateY(110vh); }
+}
+
+@keyframes confettiSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.floating-emoji {
+  position: absolute;
+  bottom: -60px;
+  font-size: 1.6rem;
+  opacity: 0.85;
+  animation: emojiFloat linear forwards;
+}
+
+@keyframes emojiFloat {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 0.9; }
+  90% { opacity: 0.7; }
+  100% { transform: translateY(-115vh) translateX(20px); opacity: 0; }
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -40px;
+  font-size: 1.4rem;
+  opacity: 0.8;
+  animation: emojiFloat linear forwards;
+}
+
+/* =====================================================
+   REDUCED MOTION SUPPORT
+===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* =====================================================
+   FOCUS STATES (accessibility)
+===================================================== */
+button:focus-visible,
+.gallery-item:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media (max-width: 640px) {
+  .birthday-card { border-radius: 20px; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+  .music-btn { bottom: 1.2rem; right: 1.2rem; width: 50px; height: 50px; }
+  #cursor-glow { display: none; }
+}
